@@ -1,4 +1,5 @@
 import { STORAGE_KEYS } from "./storageKeys";
+import { isKnownStorageKey, isValidStoredValue } from "./storedData";
 
 const BACKUP_APP_NAME = "devdesk";
 const BACKUP_VERSION = 1;
@@ -14,71 +15,6 @@ type ParseResult =
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
-
-function isString(value: unknown): value is string {
-  return typeof value === "string";
-}
-
-function isListOf(
-  value: unknown,
-  isValidItem: (item: Record<string, unknown>) => boolean,
-) {
-  return (
-    Array.isArray(value) &&
-    value.every((item) => isRecord(item) && isValidItem(item))
-  );
-}
-
-// Every saved value is checked before it is allowed in. A backup file is
-// user-supplied input, so it is treated as untrusted: wrong shapes are
-// rejected, and links must be real http(s) links (never "javascript:").
-const VALIDATORS: Record<string, (value: unknown) => boolean> = {
-  [STORAGE_KEYS.todos]: (value) =>
-    isListOf(
-      value,
-      (item) =>
-        isString(item.id) &&
-        isString(item.title) &&
-        typeof item.isCompleted === "boolean",
-    ),
-  [STORAGE_KEYS.notes]: (value) =>
-    isListOf(
-      value,
-      (item) =>
-        isString(item.id) &&
-        isString(item.content) &&
-        isString(item.createdAt),
-    ),
-  [STORAGE_KEYS.alarms]: (value) =>
-    isListOf(
-      value,
-      (item) =>
-        isString(item.id) &&
-        isString(item.label) &&
-        typeof item.enabled === "boolean" &&
-        isString(item.time) &&
-        /^([01]\d|2[0-3]):[0-5]\d$/.test(item.time),
-    ),
-  [STORAGE_KEYS.contacts]: (value) =>
-    isListOf(
-      value,
-      (item) =>
-        isString(item.id) &&
-        isString(item.name) &&
-        isString(item.role) &&
-        isString(item.note) &&
-        isString(item.linkedinUrl) &&
-        (item.linkedinUrl === "" || /^https?:\/\//i.test(item.linkedinUrl)) &&
-        (item.company === undefined || isString(item.company)) &&
-        (item.followUpOn === undefined ||
-          (isString(item.followUpOn) &&
-            (item.followUpOn === "" ||
-              /^\d{4}-\d{2}-\d{2}$/.test(item.followUpOn)))),
-    ),
-  [STORAGE_KEYS.weatherCity]: (value) => isString(value) && value.length <= 100,
-  [STORAGE_KEYS.githubUsername]: (value) =>
-    isString(value) && value.length <= 100,
-};
 
 export function downloadBackup() {
   const data: BackupData = {};
@@ -137,14 +73,12 @@ export function parseBackup(text: string): ParseResult {
   const data: BackupData = {};
 
   for (const [key, value] of Object.entries(parsed.data)) {
-    const validate = VALIDATORS[key];
-
     // Keys DevDesk doesn't know about are ignored, never stored.
-    if (!validate) {
+    if (!isKnownStorageKey(key)) {
       continue;
     }
 
-    if (!validate(value)) {
+    if (!isValidStoredValue(key, value)) {
       return {
         ok: false,
         error: "The backup has data in a format DevDesk can't read.",

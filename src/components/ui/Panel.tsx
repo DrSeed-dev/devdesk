@@ -1,5 +1,6 @@
 import type { ComponentType, ReactNode } from "react";
 import type { LucideProps } from "lucide-react";
+import ErrorBoundary from "../ErrorBoundary";
 
 type PanelProps = {
   id?: string;
@@ -48,7 +49,7 @@ function Panel({
           scroll ? "thin-scrollbar overflow-y-auto pr-1" : ""
         }`}
       >
-        {children}
+        <ErrorBoundary variant="panel">{children}</ErrorBoundary>
       </div>
     </section>
   );
