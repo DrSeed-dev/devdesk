@@ -1,0 +1,34 @@
+# Runs on every push and pull request. If any step fails, GitHub shows a red
+# mark next to the commit, so a problem is caught within a minute or two.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # "ci" installs exactly what package-lock.json says, nothing newer.
+      - run: npm ci
+
+      - name: Lint (code quality rules)
+        run: npm run lint
+
+      - name: Format check (consistent layout)
+        run: npm run format:check
+
+      - name: Tests
+        run: npm test
+
+      - name: Build (type check and production build)
+        run: npm run build
