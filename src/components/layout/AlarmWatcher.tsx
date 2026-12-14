@@ -48,10 +48,7 @@ function AlarmWatcher() {
     stopSoundRef.current = startAlarmSound();
     vibrateDevice();
 
-    showAlarmNotification(
-      "DevDesk alarm",
-      due.map(describeAlarm).join(" · "),
-    );
+    showAlarmNotification("DevDesk alarm", due.map(describeAlarm).join(" · "));
   }, []);
 
   function stopRinging() {

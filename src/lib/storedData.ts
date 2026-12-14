@@ -44,7 +44,8 @@ const ITEM_RULES: Record<string, (item: Item) => boolean> = {
     (item.company === undefined || isString(item.company)) &&
     (item.followUpOn === undefined ||
       (isString(item.followUpOn) &&
-        (item.followUpOn === "" || /^\d{4}-\d{2}-\d{2}$/.test(item.followUpOn)))),
+        (item.followUpOn === "" ||
+          /^\d{4}-\d{2}-\d{2}$/.test(item.followUpOn)))),
 };
 
 // What a valid single setting looks like.
@@ -68,7 +69,10 @@ export function isKnownStorageKey(key: string): boolean {
 export function isValidStoredValue(key: string, value: unknown): boolean {
   if (hasRule(ITEM_RULES, key)) {
     const rule = ITEM_RULES[key];
-    return Array.isArray(value) && value.every((item) => isRecord(item) && rule(item));
+    return (
+      Array.isArray(value) &&
+      value.every((item) => isRecord(item) && rule(item))
+    );
   }
 
   if (hasRule(VALUE_RULES, key)) {

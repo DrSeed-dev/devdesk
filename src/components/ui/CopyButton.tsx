@@ -8,7 +8,11 @@ type CopyButtonProps = {
   disabled?: boolean;
 };
 
-function CopyButton({ text, label = "Copy", disabled = false }: CopyButtonProps) {
+function CopyButton({
+  text,
+  label = "Copy",
+  disabled = false,
+}: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<number | null>(null);
 

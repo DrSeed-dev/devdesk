@@ -1,6 +1,5 @@
 export type LinkedinResult =
-  | { ok: true; url: string; handle: string }
-  | { ok: false; error: string };
+  { ok: true; url: string; handle: string } | { ok: false; error: string };
 
 const ALLOWED_KINDS = ["in", "company", "school", "pub"];
 

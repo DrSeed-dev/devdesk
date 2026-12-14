@@ -157,7 +157,10 @@ function isLightThemeId(value: unknown): value is LightThemeId {
 
 // Saved data can be missing, old or edited by hand, so every field is checked
 // and anything unknown quietly falls back to a safe default.
-export function normalizeAppearance(value: unknown, fallbackMode: Mode): Appearance {
+export function normalizeAppearance(
+  value: unknown,
+  fallbackMode: Mode,
+): Appearance {
   const record =
     typeof value === "object" && value !== null
       ? (value as Record<string, unknown>)

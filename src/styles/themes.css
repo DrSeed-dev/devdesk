@@ -40,7 +40,7 @@ html.dark[data-dark-theme="tokyo"] {
   --color-sky-900: #1f2d52;
   --color-sky-950: #161f3a;
   --app-bg: #16161e;
-  --app-glow: rgba(122, 162, 247, 0.10);
+  --app-glow: rgba(122, 162, 247, 0.1);
 }
 
 /* Catppuccin Mocha (dark) */

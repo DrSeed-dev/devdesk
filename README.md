@@ -26,15 +26,15 @@ A local-first developer workspace dashboard. Everything you need for the day sit
 
 ## Tech stack
 
-| Area | Choice |
-| --- | --- |
-| UI | React 19, TypeScript |
-| Build tool | Vite |
-| Styling | Tailwind CSS v4 |
-| Icons | lucide-react |
+| Area         | Choice                                                   |
+| ------------ | -------------------------------------------------------- |
+| UI           | React 19, TypeScript                                     |
+| Build tool   | Vite                                                     |
+| Styling      | Tailwind CSS v4                                          |
+| Icons        | lucide-react                                             |
 | Weather data | [Open-Meteo](https://open-meteo.com) (no API key needed) |
-| GitHub data | GitHub REST API (unauthenticated) |
-| Hosting | Vercel |
+| GitHub data  | GitHub REST API (unauthenticated)                        |
+| Hosting      | Vercel                                                   |
 
 ## Getting started
 
@@ -51,12 +51,12 @@ Then open the address Vite prints, usually `http://localhost:5173`.
 
 ### Scripts
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Start the development server |
-| `npm run build` | Type-check, then create a production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
+| Command           | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| `npm run dev`     | Start the development server                          |
+| `npm run build`   | Type-check, then create a production build in `dist/` |
+| `npm run preview` | Preview the production build locally                  |
+| `npm run lint`    | Run ESLint                                            |
 
 ## Project structure
 

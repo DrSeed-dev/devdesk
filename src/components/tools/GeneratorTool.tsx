@@ -25,12 +25,13 @@ const DEFAULT_OPTIONS: PasswordOptions = {
   symbols: true,
 };
 
-const GROUPS: { key: keyof Omit<PasswordOptions, "length">; label: string }[] = [
-  { key: "lowercase", label: "a-z" },
-  { key: "uppercase", label: "A-Z" },
-  { key: "numbers", label: "0-9" },
-  { key: "symbols", label: "!@#$" },
-];
+const GROUPS: { key: keyof Omit<PasswordOptions, "length">; label: string }[] =
+  [
+    { key: "lowercase", label: "a-z" },
+    { key: "uppercase", label: "A-Z" },
+    { key: "numbers", label: "0-9" },
+    { key: "symbols", label: "!@#$" },
+  ];
 
 // Written out in full so Tailwind can see every class.
 const STRENGTH_BAR: Record<string, string> = {
@@ -58,7 +59,8 @@ function GeneratorTool() {
 
   function toggleGroup(key: keyof Omit<PasswordOptions, "length">) {
     const next = { ...options, [key]: !options[key] };
-    const anyOn = next.lowercase || next.uppercase || next.numbers || next.symbols;
+    const anyOn =
+      next.lowercase || next.uppercase || next.numbers || next.symbols;
 
     // Keep at least one group on, or there would be nothing to pick from.
     if (anyOn) {
@@ -87,7 +89,10 @@ function GeneratorTool() {
             }}
             className="w-36"
           />
-          <Button type="button" onClick={() => setUuids(generateUuids(Number(uuidCount)))}>
+          <Button
+            type="button"
+            onClick={() => setUuids(generateUuids(Number(uuidCount)))}
+          >
             Generate
           </Button>
           {uuids.length > 1 ? (
@@ -160,7 +165,10 @@ function GeneratorTool() {
           </div>
         </div>
 
-        <Button type="button" onClick={() => setPassword(generatePassword(options) ?? "")}>
+        <Button
+          type="button"
+          onClick={() => setPassword(generatePassword(options) ?? "")}
+        >
           Generate new password
         </Button>
       </section>

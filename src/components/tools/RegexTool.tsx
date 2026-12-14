@@ -41,7 +41,10 @@ function RegexTool() {
 
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <label htmlFor="regex-pattern" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <label
+            htmlFor="regex-pattern"
+            className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+          >
             Pattern
           </label>
           <Button
@@ -152,12 +155,17 @@ function RegexTool() {
                     >
                       <td className="px-3 py-2">{index + 1}</td>
                       <td className="px-3 py-2">{match.index}</td>
-                      <td className="break-all px-3 py-2">{match.text || "(empty)"}</td>
+                      <td className="break-all px-3 py-2">
+                        {match.text || "(empty)"}
+                      </td>
                       <td className="break-all px-3 py-2">
                         {match.groups.length === 0
                           ? "none"
                           : match.groups
-                              .map((group, groupIndex) => `${groupIndex + 1}: ${group ?? "no match"}`)
+                              .map(
+                                (group, groupIndex) =>
+                                  `${groupIndex + 1}: ${group ?? "no match"}`,
+                              )
                               .join(" | ")}
                       </td>
                     </tr>

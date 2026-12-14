@@ -51,7 +51,8 @@ function EncodeTool() {
     } catch (caught) {
       return {
         output: "",
-        error: caught instanceof Error ? caught.message : "Couldn't convert that.",
+        error:
+          caught instanceof Error ? caught.message : "Couldn't convert that.",
       };
     }
   }, [input, format, direction, urlSafe]);
@@ -64,7 +65,11 @@ function EncodeTool() {
       </p>
 
       <div className="flex flex-wrap items-center gap-3">
-        <SegmentedControl items={FORMATS} activeId={format} onChange={setFormat} />
+        <SegmentedControl
+          items={FORMATS}
+          activeId={format}
+          onChange={setFormat}
+        />
         <SegmentedControl
           items={DIRECTIONS}
           activeId={direction}
@@ -102,7 +107,10 @@ function EncodeTool() {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="encode-output" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <label
+              htmlFor="encode-output"
+              className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+            >
               Result
             </label>
             <CopyButton text={output} />

@@ -9,8 +9,7 @@ export const MAX_BACKUP_BYTES = 1024 * 1024; // 1 MB is far more than DevDesk ev
 type BackupData = Record<string, unknown>;
 
 type ParseResult =
-  | { ok: true; data: BackupData }
-  | { ok: false; error: string };
+  { ok: true; data: BackupData } | { ok: false; error: string };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -67,7 +66,10 @@ export function parseBackup(text: string): ParseResult {
     parsed.app !== BACKUP_APP_NAME ||
     !isRecord(parsed.data)
   ) {
-    return { ok: false, error: "That doesn't look like a DevDesk backup file." };
+    return {
+      ok: false,
+      error: "That doesn't look like a DevDesk backup file.",
+    };
   }
 
   const data: BackupData = {};

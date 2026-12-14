@@ -1,7 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useLocalStorage } from "../../hooks/useLocalStorage";
 import { getGithubUser } from "../../lib/github";
-import { getCachedGithubUser, setCachedGithubUser } from "../../lib/githubCache";
+import {
+  getCachedGithubUser,
+  setCachedGithubUser,
+} from "../../lib/githubCache";
 import type { GithubUser } from "../../types/github";
 import Button from "../ui/Button";
 import { STORAGE_KEYS } from "../../lib/storageKeys";

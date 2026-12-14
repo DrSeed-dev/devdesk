@@ -62,7 +62,6 @@ export function useAppearance() {
       update({ darkTheme, mode: "dark" }),
     selectLightTheme: (lightTheme: LightThemeId) =>
       update({ lightTheme, mode: "light" }),
-    resetThemes: () =>
-      update({ darkTheme: "navy", lightTheme: "cool" }),
+    resetThemes: () => update({ darkTheme: "navy", lightTheme: "cool" }),
   };
 }

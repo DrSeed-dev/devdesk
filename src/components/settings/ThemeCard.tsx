@@ -33,7 +33,11 @@ function ThemeCard({ theme, selected, onSelect }: ThemeCardProps) {
           }}
         >
           <div className="flex items-center gap-1.5 text-xs font-bold">
-            <ListTodo size={13} aria-hidden="true" style={{ color: swatch.link }} />
+            <ListTodo
+              size={13}
+              aria-hidden="true"
+              style={{ color: swatch.link }}
+            />
             Tasks
             <span
               className="ml-auto text-[10px] font-medium"
@@ -43,10 +47,16 @@ function ThemeCard({ theme, selected, onSelect }: ThemeCardProps) {
             </span>
           </div>
 
-          <div className="rounded px-1.5 py-1 text-[11px]" style={{ background: swatch.row }}>
+          <div
+            className="rounded px-1.5 py-1 text-[11px]"
+            style={{ background: swatch.row }}
+          >
             Fix deploy
           </div>
-          <div className="rounded px-1.5 py-1 text-[11px]" style={{ background: swatch.row }}>
+          <div
+            className="rounded px-1.5 py-1 text-[11px]"
+            style={{ background: swatch.row }}
+          >
             Review PR
           </div>
 

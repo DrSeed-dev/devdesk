@@ -26,9 +26,19 @@ export type ToolDefinition = {
 // The page, the menu and the link in the address bar appear on their own.
 export const TOOLS: ToolDefinition[] = [
   { id: "json", name: "JSON formatter", icon: Braces, component: JsonTool },
-  { id: "encode", name: "Base64 and URL", icon: ArrowLeftRight, component: EncodeTool },
+  {
+    id: "encode",
+    name: "Base64 and URL",
+    icon: ArrowLeftRight,
+    component: EncodeTool,
+  },
   { id: "jwt", name: "JWT decoder", icon: KeyRound, component: JwtTool },
   { id: "time", name: "Timestamps", icon: CalendarClock, component: TimeTool },
-  { id: "generate", name: "UUID and password", icon: Dices, component: GeneratorTool },
+  {
+    id: "generate",
+    name: "UUID and password",
+    icon: Dices,
+    component: GeneratorTool,
+  },
   { id: "regex", name: "Regex tester", icon: Regex, component: RegexTool },
 ];

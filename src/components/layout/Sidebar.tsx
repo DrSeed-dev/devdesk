@@ -1,5 +1,10 @@
 import type { ComponentType } from "react";
-import { LayoutDashboard, Settings, Wrench, type LucideProps } from "lucide-react";
+import {
+  LayoutDashboard,
+  Settings,
+  Wrench,
+  type LucideProps,
+} from "lucide-react";
 import { NavLink } from "react-router-dom";
 
 type NavItem = {
@@ -34,12 +39,7 @@ function Sidebar() {
 
       <nav aria-label="Main" className="flex flex-col gap-1">
         {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            className={itemClass}
-          >
+          <NavLink key={to} to={to} end={end} className={itemClass}>
             <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
             {label}
           </NavLink>

@@ -21,7 +21,11 @@ export type RegexResult =
 const MAX_MATCHES = 500;
 
 // Finds every match. The "g" flag is always on so all matches are shown.
-export function runRegex(pattern: string, flags: string, text: string): RegexResult {
+export function runRegex(
+  pattern: string,
+  flags: string,
+  text: string,
+): RegexResult {
   if (!pattern) {
     return {
       ok: true,

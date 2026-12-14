@@ -22,7 +22,11 @@ export function base64Encode(text: string, urlSafe: boolean): string {
 // Accepts normal and URL-safe Base64, with or without the "=" padding.
 // Throws if the text isn't valid Base64 or doesn't decode to valid text.
 export function base64Decode(text: string): string {
-  const cleaned = text.trim().replace(/\s+/g, "").replace(/-/g, "+").replace(/_/g, "/");
+  const cleaned = text
+    .trim()
+    .replace(/\s+/g, "")
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
 
   if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned)) {
     throw new Error("That isn't valid Base64.");

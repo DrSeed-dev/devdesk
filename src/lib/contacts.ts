@@ -45,7 +45,9 @@ export function filterContacts(contacts: Contact[], query: string): Contact[] {
 }
 
 function isDue(contact: Contact, todayKey: string) {
-  return Boolean(contact.followUpOn) && (contact.followUpOn as string) <= todayKey;
+  return (
+    Boolean(contact.followUpOn) && (contact.followUpOn as string) <= todayKey
+  );
 }
 
 // People whose follow-up is due go first (oldest first), everyone else keeps
@@ -53,12 +55,17 @@ function isDue(contact: Contact, todayKey: string) {
 export function sortContacts(contacts: Contact[], todayKey: string): Contact[] {
   const due = contacts
     .filter((contact) => isDue(contact, todayKey))
-    .sort((a, b) => (a.followUpOn as string).localeCompare(b.followUpOn as string));
+    .sort((a, b) =>
+      (a.followUpOn as string).localeCompare(b.followUpOn as string),
+    );
   const rest = contacts.filter((contact) => !isDue(contact, todayKey));
 
   return [...due, ...rest];
 }
 
-export function countDueContacts(contacts: Contact[], todayKey: string): number {
+export function countDueContacts(
+  contacts: Contact[],
+  todayKey: string,
+): number {
   return contacts.filter((contact) => isDue(contact, todayKey)).length;
 }

@@ -58,11 +58,7 @@ export function startAlarmSound(): () => void {
   const oscillators: OscillatorNode[] = [];
   const startAt = context.currentTime + 0.05;
 
-  for (
-    let burst = 0;
-    burst * SECONDS_BETWEEN_BURSTS < RING_SECONDS;
-    burst++
-  ) {
+  for (let burst = 0; burst * SECONDS_BETWEEN_BURSTS < RING_SECONDS; burst++) {
     BEEP_FREQUENCIES.forEach((frequency, index) => {
       const beepStart =
         startAt +

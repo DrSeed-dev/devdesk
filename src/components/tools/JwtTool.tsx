@@ -28,7 +28,10 @@ function JwtTool() {
   const [token, setToken] = useState("");
   const now = useNow(1000);
 
-  const result = useMemo(() => (token.trim() ? decodeJwt(token) : null), [token]);
+  const result = useMemo(
+    () => (token.trim() ? decodeJwt(token) : null),
+    [token],
+  );
 
   const expiresAt = result?.ok ? result.value.expiresAt : null;
   const isExpired = expiresAt ? expiresAt.getTime() <= now.getTime() : false;
@@ -43,7 +46,10 @@ function JwtTool() {
 
       <div>
         <div className="mb-1.5 flex items-center justify-between">
-          <label htmlFor="jwt-input" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <label
+            htmlFor="jwt-input"
+            className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+          >
             Token
           </label>
           <div className="flex gap-2">
@@ -127,7 +133,8 @@ function JwtTool() {
           ) : null}
 
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Signature: {result.value.hasSignature ? "present (not verified)" : "missing"}
+            Signature:{" "}
+            {result.value.hasSignature ? "present (not verified)" : "missing"}
           </p>
         </div>
       ) : null}

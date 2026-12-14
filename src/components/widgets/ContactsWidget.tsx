@@ -9,16 +9,27 @@ import {
   getInitials,
   sortContacts,
 } from "../../lib/contacts";
-import { getFollowUpStatus, toDateKey, type FollowUpTone } from "../../lib/followUp";
+import {
+  getFollowUpStatus,
+  toDateKey,
+  type FollowUpTone,
+} from "../../lib/followUp";
 import { parseLinkedinUrl } from "../../lib/linkedin";
 import { STORAGE_KEYS } from "../../lib/storageKeys";
-import { CONTACT_ROLES, type Contact, type ContactRole } from "../../types/contact";
+import {
+  CONTACT_ROLES,
+  type Contact,
+  type ContactRole,
+} from "../../types/contact";
 import Button from "../ui/Button";
 import { INPUT_CLASS } from "../ui/fieldStyles";
 import Select from "../ui/Select";
 import ContactModal from "./contacts/ContactModal";
 
-const ROLE_OPTIONS = CONTACT_ROLES.map((role) => ({ value: role, label: role }));
+const ROLE_OPTIONS = CONTACT_ROLES.map((role) => ({
+  value: role,
+  label: role,
+}));
 
 // Written out in full so Tailwind can see every class.
 const AVATAR_COLORS = [
@@ -60,7 +71,8 @@ function ContactsWidget() {
     [contacts, query, todayKey],
   );
 
-  const openContact = contacts.find((contact) => contact.id === openContactId) ?? null;
+  const openContact =
+    contacts.find((contact) => contact.id === openContactId) ?? null;
 
   function handleAddContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

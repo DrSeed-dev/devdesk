@@ -89,7 +89,10 @@ function JsonTool() {
 
         <div>
           <div className="mb-1.5 flex items-center justify-between">
-            <label htmlFor="json-output" className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <label
+              htmlFor="json-output"
+              className="text-xs font-semibold text-slate-600 dark:text-slate-300"
+            >
               Result
             </label>
             <CopyButton text={output} />

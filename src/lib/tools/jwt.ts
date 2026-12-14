@@ -14,14 +14,15 @@ export type JwtDecoded = {
 };
 
 export type JwtResult =
-  | { ok: true; value: JwtDecoded }
-  | { ok: false; error: string };
+  { ok: true; value: JwtDecoded } | { ok: false; error: string };
 
 function decodePart(part: string, name: string): unknown {
   try {
     return JSON.parse(base64Decode(part));
   } catch {
-    throw new Error(`The ${name} isn't valid. Check you copied the whole token.`);
+    throw new Error(
+      `The ${name} isn't valid. Check you copied the whole token.`,
+    );
   }
 }
 
@@ -44,7 +45,8 @@ export function decodeJwt(token: string): JwtResult {
   if (parts.length !== 3) {
     return {
       ok: false,
-      error: "A JWT has three parts separated by dots: header.payload.signature.",
+      error:
+        "A JWT has three parts separated by dots: header.payload.signature.",
     };
   }
 
@@ -80,7 +82,8 @@ export function decodeJwt(token: string): JwtResult {
   } catch (error) {
     return {
       ok: false,
-      error: error instanceof Error ? error.message : "Couldn't read that token.",
+      error:
+        error instanceof Error ? error.message : "Couldn't read that token.",
     };
   }
 }

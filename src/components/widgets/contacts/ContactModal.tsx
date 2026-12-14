@@ -1,6 +1,9 @@
 import { useState, type FormEvent } from "react";
 import { parseLinkedinUrl } from "../../../lib/linkedin";
-import { buildIntroMessage, CONNECTION_NOTE_LIMIT } from "../../../lib/outreach";
+import {
+  buildIntroMessage,
+  CONNECTION_NOTE_LIMIT,
+} from "../../../lib/outreach";
 import {
   CONTACT_ROLES,
   isContactRole,
@@ -20,9 +23,17 @@ type ContactModalProps = {
   onClose: () => void;
 };
 
-const ROLE_OPTIONS = CONTACT_ROLES.map((role) => ({ value: role, label: role }));
+const ROLE_OPTIONS = CONTACT_ROLES.map((role) => ({
+  value: role,
+  label: role,
+}));
 
-function ContactModal({ contact, onSave, onDelete, onClose }: ContactModalProps) {
+function ContactModal({
+  contact,
+  onSave,
+  onDelete,
+  onClose,
+}: ContactModalProps) {
   const [name, setName] = useState(contact.name);
   const [role, setRole] = useState<ContactRole>(
     isContactRole(contact.role) ? contact.role : "Other",

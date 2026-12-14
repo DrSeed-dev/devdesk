@@ -60,11 +60,14 @@ function Select<T extends string>({
     const rect = button.getBoundingClientRect();
     const menuHeight = options.length * OPTION_HEIGHT + MENU_PADDING;
     const spaceBelow = window.innerHeight - rect.bottom;
-    const opensUpward = spaceBelow < menuHeight + MENU_GAP && rect.top > spaceBelow;
+    const opensUpward =
+      spaceBelow < menuHeight + MENU_GAP && rect.top > spaceBelow;
     const width = Math.max(rect.width, MIN_MENU_WIDTH);
 
     setPosition({
-      top: opensUpward ? rect.top - menuHeight - MENU_GAP : rect.bottom + MENU_GAP,
+      top: opensUpward
+        ? rect.top - menuHeight - MENU_GAP
+        : rect.bottom + MENU_GAP,
       left: Math.max(8, Math.min(rect.left, window.innerWidth - width - 8)),
       width,
     });

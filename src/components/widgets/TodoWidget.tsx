@@ -39,9 +39,7 @@ function TodoWidget() {
   function handleToggleTodo(todoId: string) {
     setTodos((currentTodos) =>
       currentTodos.map((todo) =>
-        todo.id === todoId
-          ? { ...todo, isCompleted: !todo.isCompleted }
-          : todo,
+        todo.id === todoId ? { ...todo, isCompleted: !todo.isCompleted } : todo,
       ),
     );
   }
