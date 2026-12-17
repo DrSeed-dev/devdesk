@@ -43,7 +43,7 @@ function Modal({ title, onClose, children }: ModalProps) {
           <Button
             type="button"
             variant="ghost"
-            className="px-2 py-1"
+            size="icon"
             onClick={onClose}
             aria-label="Close"
           >

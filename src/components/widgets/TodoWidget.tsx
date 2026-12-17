@@ -104,7 +104,7 @@ function TodoWidget() {
                 type="button"
                 variant="danger"
                 onClick={() => handleDeleteTodo(todo.id)}
-                className="px-2 py-1"
+                size="sm"
               >
                 Delete
               </Button>

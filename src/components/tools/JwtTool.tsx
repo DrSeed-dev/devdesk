@@ -56,7 +56,7 @@ function JwtTool() {
             <Button
               type="button"
               variant="ghost"
-              className="px-3 py-1 text-xs"
+              size="sm"
               onClick={() => setToken(JWT_SAMPLE)}
             >
               Load sample
@@ -64,7 +64,7 @@ function JwtTool() {
             <Button
               type="button"
               variant="ghost"
-              className="px-3 py-1 text-xs"
+              size="sm"
               onClick={() => setToken("")}
               disabled={!token}
             >

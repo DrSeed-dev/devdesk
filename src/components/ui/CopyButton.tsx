@@ -47,7 +47,8 @@ function CopyButton({
       variant="ghost"
       disabled={disabled || !text}
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 px-3 py-1 text-xs"
+      size="sm"
+      className="inline-flex items-center gap-1.5"
     >
       <Icon size={13} aria-hidden="true" />
       {copied ? "Copied" : label}

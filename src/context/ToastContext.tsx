@@ -54,11 +54,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         >
           <div className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950 px-4 py-3 text-sm text-slate-100 shadow-2xl">
             <span>{toast.message}</span>
-            <Button
-              type="button"
-              className="px-3 py-1 text-xs"
-              onClick={handleUndo}
-            >
+            <Button type="button" size="sm" onClick={handleUndo}>
               Undo
             </Button>
           </div>

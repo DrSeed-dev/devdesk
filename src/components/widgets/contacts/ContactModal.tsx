@@ -199,7 +199,7 @@ function ContactModal({
           <Button
             type="button"
             variant="danger"
-            className="px-3 py-1.5"
+            size="sm"
             onClick={() => onDelete(contact.id)}
           >
             Delete contact

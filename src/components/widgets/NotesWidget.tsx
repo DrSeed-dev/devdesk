@@ -117,7 +117,7 @@ function NotesWidget() {
               type="button"
               variant="danger"
               onClick={() => handleDeleteNote(openNote.id)}
-              className="px-3 py-1.5"
+              size="sm"
             >
               Delete note
             </Button>

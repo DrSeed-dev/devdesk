@@ -122,19 +122,10 @@ function AlarmWatcher() {
           {ringing.map(describeAlarm).join(" · ")}
         </p>
 
-        <Button
-          type="button"
-          variant="ghost"
-          className="px-3 py-1 text-xs"
-          onClick={handleSnooze}
-        >
+        <Button type="button" variant="ghost" size="sm" onClick={handleSnooze}>
           Snooze 5 min
         </Button>
-        <Button
-          type="button"
-          className="px-3 py-1 text-xs"
-          onClick={stopRinging}
-        >
+        <Button type="button" size="sm" onClick={stopRinging}>
           Dismiss
         </Button>
       </div>

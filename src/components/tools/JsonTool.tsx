@@ -53,7 +53,7 @@ function JsonTool() {
           <Button
             type="button"
             variant="ghost"
-            className="px-3 py-1 text-xs"
+            size="sm"
             onClick={() => setInput(JSON_SAMPLE)}
           >
             Load sample
@@ -61,7 +61,7 @@ function JsonTool() {
           <Button
             type="button"
             variant="ghost"
-            className="px-3 py-1 text-xs"
+            size="sm"
             onClick={() => setInput("")}
             disabled={!input}
           >

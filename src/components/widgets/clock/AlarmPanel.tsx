@@ -111,7 +111,7 @@ function AlarmPanel() {
                   <Button
                     type="button"
                     variant="ghost"
-                    className="px-3 py-1 text-xs"
+                    size="sm"
                     onClick={() => handleToggleAlarm(alarm.id)}
                   >
                     {alarm.enabled ? "On" : "Off"}
@@ -120,7 +120,7 @@ function AlarmPanel() {
                   <Button
                     type="button"
                     variant="danger"
-                    className="px-2 py-1"
+                    size="icon"
                     aria-label={`Delete alarm ${formatAlarmTime(alarm.time)}`}
                     onClick={() => handleDeleteAlarm(alarm.id)}
                   >

@@ -50,7 +50,7 @@ function RegexTool() {
           <Button
             type="button"
             variant="ghost"
-            className="px-3 py-1 text-xs"
+            size="sm"
             onClick={() => {
               setPattern(REGEX_SAMPLE_PATTERN);
               setText(REGEX_SAMPLE_TEXT);
