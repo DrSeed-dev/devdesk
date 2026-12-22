@@ -8,6 +8,7 @@ import {
 import { formatAlarmTime, type StoredAlarm } from "../../../lib/alarmTime";
 import { STORAGE_KEYS } from "../../../lib/storageKeys";
 import Button from "../../ui/Button";
+import Input from "../../ui/Input";
 
 // This panel only manages the list of alarms. The ringing itself is handled
 // by AlarmWatcher, which is always running, so alarms still go off when this
@@ -57,24 +58,24 @@ function AlarmPanel() {
         <label htmlFor="alarm-time" className="sr-only">
           Alarm time
         </label>
-        <input
+        <Input
           id="alarm-time"
           type="time"
           value={time}
           onChange={(event) => setTime(event.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-950"
+          fit="content"
         />
 
         <label htmlFor="alarm-label" className="sr-only">
           Alarm label
         </label>
-        <input
+        <Input
           id="alarm-label"
           type="text"
           value={label}
           onChange={(event) => setLabel(event.target.value)}
           placeholder="Label (optional)"
-          className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-950"
+          className="min-w-0 flex-1"
         />
 
         <Button type="submit">Add</Button>

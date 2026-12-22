@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { JSON_SAMPLE, processJson, type JsonMode } from "../../lib/tools/json";
 import Button from "../ui/Button";
 import CopyButton from "../ui/CopyButton";
-import { CODE_AREA_CLASS, LABEL_CLASS } from "../ui/fieldStyles";
+import { LABEL_CLASS } from "../ui/fieldStyles";
 import Select, { type SelectOption } from "../ui/Select";
+import Textarea from "../ui/Textarea";
 
 const MODE_OPTIONS: SelectOption<JsonMode>[] = [
   { value: "format2", label: "Format, 2 spaces" },
@@ -75,15 +76,16 @@ function JsonTool() {
           <label htmlFor="json-input" className={LABEL_CLASS}>
             Input
           </label>
-          <textarea
+          <Textarea
             id="json-input"
+            invalid={result !== null && !result.ok}
             value={input}
             onChange={(event) => setInput(event.target.value)}
             rows={14}
             spellCheck={false}
             maxLength={200000}
             placeholder='{"paste": "your JSON here"}'
-            className={CODE_AREA_CLASS}
+            mono
           />
         </div>
 
@@ -97,13 +99,13 @@ function JsonTool() {
             </label>
             <CopyButton text={output} />
           </div>
-          <textarea
+          <Textarea
             id="json-output"
             readOnly
             value={output}
             rows={14}
             spellCheck={false}
-            className={`${CODE_AREA_CLASS} bg-slate-50 dark:bg-slate-900`}
+            mono
           />
         </div>
       </div>

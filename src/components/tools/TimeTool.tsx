@@ -8,8 +8,9 @@ import {
   toUnix,
 } from "../../lib/tools/time";
 import Button from "../ui/Button";
-import { INPUT_CLASS, LABEL_CLASS } from "../ui/fieldStyles";
+import { LABEL_CLASS } from "../ui/fieldStyles";
 import ResultRow from "./ResultRow";
+import Input from "../ui/Input";
 
 function TimeTool() {
   const now = useNow(1000);
@@ -45,14 +46,15 @@ function TimeTool() {
             <label htmlFor="time-stamp" className="sr-only">
               Unix timestamp
             </label>
-            <input
+            <Input
               id="time-stamp"
+              invalid={Boolean(timestamp.trim() && !parsed)}
               type="text"
               inputMode="numeric"
               value={timestamp}
               onChange={(event) => setTimestamp(event.target.value)}
               placeholder="1700000000 or 1700000000000"
-              className={`${INPUT_CLASS} font-mono`}
+              mono
             />
           </div>
           <Button
@@ -89,12 +91,11 @@ function TimeTool() {
           <label htmlFor="time-local" className={LABEL_CLASS}>
             Date and time (your local time)
           </label>
-          <input
+          <Input
             id="time-local"
             type="datetime-local"
             value={localValue}
             onChange={(event) => setLocalValue(event.target.value)}
-            className={INPUT_CLASS}
           />
         </div>
 

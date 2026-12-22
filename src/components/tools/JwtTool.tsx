@@ -4,7 +4,8 @@ import { JWT_SAMPLE, decodeJwt } from "../../lib/tools/jwt";
 import { formatLocal, formatRelative } from "../../lib/tools/time";
 import Button from "../ui/Button";
 import CopyButton from "../ui/CopyButton";
-import { CODE_AREA_CLASS, LABEL_CLASS } from "../ui/fieldStyles";
+import { LABEL_CLASS } from "../ui/fieldStyles";
+import Textarea from "../ui/Textarea";
 
 function JsonBlock({ title, value }: { title: string; value: unknown }) {
   const text = JSON.stringify(value, null, 2);
@@ -72,15 +73,16 @@ function JwtTool() {
             </Button>
           </div>
         </div>
-        <textarea
+        <Textarea
           id="jwt-input"
+          invalid={result !== null && !result.ok}
           value={token}
           onChange={(event) => setToken(event.target.value)}
           rows={5}
           spellCheck={false}
           maxLength={20000}
           placeholder="eyJhbGciOiJIUzI1NiIs..."
-          className={CODE_AREA_CLASS}
+          mono
         />
       </div>
 

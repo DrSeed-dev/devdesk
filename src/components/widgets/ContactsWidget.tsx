@@ -22,9 +22,9 @@ import {
   type ContactRole,
 } from "../../types/contact";
 import Button from "../ui/Button";
-import { INPUT_CLASS } from "../ui/fieldStyles";
 import Select from "../ui/Select";
 import ContactModal from "./contacts/ContactModal";
+import Input from "../ui/Input";
 
 const ROLE_OPTIONS = CONTACT_ROLES.map((role) => ({
   value: role,
@@ -135,13 +135,13 @@ function ContactsWidget() {
           <label htmlFor="contact-name" className="sr-only">
             Name
           </label>
-          <input
+          <Input
             id="contact-name"
             type="text"
             value={name}
             onChange={(event) => setName(event.target.value)}
             placeholder="Name"
-            className={`min-w-0 flex-1 ${INPUT_CLASS}`}
+            className="min-w-0 flex-1"
           />
 
           <Select
@@ -157,8 +157,12 @@ function ContactsWidget() {
           <label htmlFor="contact-linkedin" className="sr-only">
             LinkedIn link
           </label>
-          <input
+          <Input
             id="contact-linkedin"
+            invalid={Boolean(errorMessage)}
+            aria-describedby={
+              errorMessage ? "contact-linkedin-error" : undefined
+            }
             type="text"
             value={linkedinUrl}
             onChange={(event) => {
@@ -166,14 +170,18 @@ function ContactsWidget() {
               setErrorMessage("");
             }}
             placeholder="LinkedIn link (optional)"
-            className={`min-w-0 flex-1 ${INPUT_CLASS}`}
+            className="min-w-0 flex-1"
           />
 
           <Button type="submit">Add</Button>
         </div>
 
         {errorMessage ? (
-          <p role="alert" className="text-xs text-rose-600 dark:text-rose-400">
+          <p
+            id="contact-linkedin-error"
+            role="alert"
+            className="text-xs text-rose-600 dark:text-rose-400"
+          >
             {errorMessage}
           </p>
         ) : null}
@@ -184,13 +192,12 @@ function ContactsWidget() {
           <label htmlFor="contact-search" className="sr-only">
             Search people
           </label>
-          <input
+          <Input
             id="contact-search"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search people"
-            className={INPUT_CLASS}
           />
         </div>
       ) : null}

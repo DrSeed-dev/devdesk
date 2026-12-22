@@ -5,7 +5,9 @@ import {
   runRegex,
 } from "../../lib/tools/regex";
 import Button from "../ui/Button";
-import { CODE_AREA_CLASS, INPUT_CLASS, LABEL_CLASS } from "../ui/fieldStyles";
+import { LABEL_CLASS } from "../ui/fieldStyles";
+import Input from "../ui/Input";
+import Textarea from "../ui/Textarea";
 
 const FLAG_OPTIONS = [
   { flag: "i", label: "Ignore case" },
@@ -59,14 +61,15 @@ function RegexTool() {
             Load sample
           </Button>
         </div>
-        <input
+        <Input
           id="regex-pattern"
+          invalid={!result.ok}
           type="text"
           value={pattern}
           onChange={(event) => setPattern(event.target.value)}
           spellCheck={false}
           placeholder="(\d{4})-(\d{2})"
-          className={`${INPUT_CLASS} font-mono`}
+          mono
         />
       </div>
 
@@ -91,14 +94,14 @@ function RegexTool() {
         <label htmlFor="regex-text" className={LABEL_CLASS}>
           Text to test
         </label>
-        <textarea
+        <Textarea
           id="regex-text"
           value={text}
           onChange={(event) => setText(event.target.value)}
           rows={6}
           spellCheck={false}
           maxLength={20000}
-          className={CODE_AREA_CLASS}
+          mono
         />
       </div>
 

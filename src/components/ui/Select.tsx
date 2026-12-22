@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { Check, ChevronDown } from "lucide-react";
+import { fieldClasses } from "./fieldStyles";
 
 export type SelectOption<T extends string> = {
   value: T;
@@ -180,7 +181,7 @@ function Select<T extends string>({
         aria-activedescendant={isOpen ? `${listId}-${activeIndex}` : undefined}
         onClick={() => (isOpen ? setIsOpen(false) : openMenu())}
         onKeyDown={handleKeyDown}
-        className={`flex items-center justify-between gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-950 ${className}`}
+        className={`flex items-center justify-between gap-2 text-sm ${fieldClasses()} ${className}`}
       >
         <span className="truncate">{selectedOption?.label}</span>
         <ChevronDown

@@ -6,6 +6,7 @@ import type { Note } from "../../types/note";
 import Button from "../ui/Button";
 import Modal from "../ui/Modal";
 import { STORAGE_KEYS } from "../../lib/storageKeys";
+import Textarea from "../ui/Textarea";
 
 function createNote(content: string): Note {
   return {
@@ -62,12 +63,12 @@ function NotesWidget() {
   return (
     <div className="flex min-h-0 flex-1 flex-col">
       <form onSubmit={handleAddNote} className="space-y-3">
-        <textarea
+        <Textarea
           value={noteContent}
           onChange={(event) => setNoteContent(event.target.value)}
           placeholder="Write a quick note..."
           rows={3}
-          className="w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-950"
+          resize="none"
         />
         <Button type="submit">Add note</Button>
       </form>
@@ -102,14 +103,15 @@ function NotesWidget() {
             {formatRelativeTime(openNote.createdAt)}
           </p>
 
-          <textarea
+          <Textarea
             value={openNote.content}
             onChange={(event) =>
               handleUpdateNote(openNote.id, event.target.value)
             }
             rows={8}
             autoFocus
-            className="w-full resize-none rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm leading-6 text-slate-800 outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-950"
+            resize="none"
+            className="leading-6"
           />
 
           <div className="mt-4 flex justify-end">

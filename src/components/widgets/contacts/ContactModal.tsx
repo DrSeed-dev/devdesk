@@ -12,9 +12,11 @@ import {
 } from "../../../types/contact";
 import Button from "../../ui/Button";
 import CopyButton from "../../ui/CopyButton";
-import { INPUT_CLASS, LABEL_CLASS } from "../../ui/fieldStyles";
+import { LABEL_CLASS } from "../../ui/fieldStyles";
 import Modal from "../../ui/Modal";
 import Select from "../../ui/Select";
+import Input from "../../ui/Input";
+import Textarea from "../../ui/Textarea";
 
 type ContactModalProps = {
   contact: Contact;
@@ -83,12 +85,11 @@ function ContactModal({
             <label htmlFor="contact-edit-name" className={LABEL_CLASS}>
               Name
             </label>
-            <input
+            <Input
               id="contact-edit-name"
               type="text"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              className={INPUT_CLASS}
             />
           </div>
 
@@ -107,13 +108,12 @@ function ContactModal({
             <label htmlFor="contact-edit-company" className={LABEL_CLASS}>
               Company
             </label>
-            <input
+            <Input
               id="contact-edit-company"
               type="text"
               value={company}
               onChange={(event) => setCompany(event.target.value)}
               placeholder="Optional"
-              className={INPUT_CLASS}
             />
           </div>
 
@@ -121,12 +121,11 @@ function ContactModal({
             <label htmlFor="contact-edit-follow-up" className={LABEL_CLASS}>
               Follow up on
             </label>
-            <input
+            <Input
               id="contact-edit-follow-up"
               type="date"
               value={followUpOn}
               onChange={(event) => setFollowUpOn(event.target.value)}
-              className={INPUT_CLASS}
             />
           </div>
         </div>
@@ -135,13 +134,12 @@ function ContactModal({
           <label htmlFor="contact-edit-linkedin" className={LABEL_CLASS}>
             LinkedIn link
           </label>
-          <input
+          <Input
             id="contact-edit-linkedin"
             type="text"
             value={linkedinUrl}
             onChange={(event) => setLinkedinUrl(event.target.value)}
             placeholder="linkedin.com/in/their-name"
-            className={INPUT_CLASS}
           />
         </div>
 
@@ -149,13 +147,13 @@ function ContactModal({
           <label htmlFor="contact-edit-note" className={LABEL_CLASS}>
             Notes
           </label>
-          <textarea
+          <Textarea
             id="contact-edit-note"
             value={note}
             onChange={(event) => setNote(event.target.value)}
             rows={3}
             placeholder="How you met, what to remember, what to ask next"
-            className={`${INPUT_CLASS} resize-none`}
+            resize="none"
           />
         </div>
 
@@ -174,12 +172,12 @@ function ContactModal({
               {introMessage.length}/{CONNECTION_NOTE_LIMIT}
             </span>
           </div>
-          <textarea
+          <Textarea
             readOnly
             aria-label="Connection message"
             value={introMessage}
             rows={3}
-            className={`${INPUT_CLASS} resize-none bg-slate-50 dark:bg-slate-900`}
+            resize="none"
           />
           <div className="mt-2">
             <CopyButton text={introMessage} label="Copy message" />

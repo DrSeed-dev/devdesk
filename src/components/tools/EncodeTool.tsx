@@ -6,8 +6,9 @@ import {
   urlEncode,
 } from "../../lib/tools/encoding";
 import CopyButton from "../ui/CopyButton";
-import { CODE_AREA_CLASS, LABEL_CLASS } from "../ui/fieldStyles";
+import { LABEL_CLASS } from "../ui/fieldStyles";
 import SegmentedControl from "../ui/SegmentedControl";
+import Textarea from "../ui/Textarea";
 
 type Format = "base64" | "url";
 type Direction = "encode" | "decode";
@@ -94,14 +95,15 @@ function EncodeTool() {
           <label htmlFor="encode-input" className={LABEL_CLASS}>
             Input
           </label>
-          <textarea
+          <Textarea
             id="encode-input"
+            invalid={Boolean(error)}
             value={input}
             onChange={(event) => setInput(event.target.value)}
             rows={10}
             spellCheck={false}
             maxLength={100000}
-            className={CODE_AREA_CLASS}
+            mono
           />
         </div>
 
@@ -115,13 +117,13 @@ function EncodeTool() {
             </label>
             <CopyButton text={output} />
           </div>
-          <textarea
+          <Textarea
             id="encode-output"
             readOnly
             value={output}
             rows={10}
             spellCheck={false}
-            className={`${CODE_AREA_CLASS} bg-slate-50 dark:bg-slate-900`}
+            mono
           />
         </div>
       </div>

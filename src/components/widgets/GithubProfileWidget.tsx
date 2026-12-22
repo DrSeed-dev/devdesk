@@ -8,6 +8,7 @@ import {
 import type { GithubUser } from "../../types/github";
 import Button from "../ui/Button";
 import { STORAGE_KEYS } from "../../lib/storageKeys";
+import Input from "../ui/Input";
 
 function GithubProfileWidget() {
   const [username, setUsername] = useLocalStorage(
@@ -96,13 +97,13 @@ function GithubProfileWidget() {
         <label htmlFor="github-username" className="sr-only">
           GitHub username
         </label>
-        <input
+        <Input
           id="github-username"
           type="text"
           value={usernameInput}
           onChange={(event) => setUsernameInput(event.target.value)}
           placeholder="GitHub username"
-          className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-sky-500 focus:ring-2 focus:ring-sky-100 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-sky-400 dark:focus:ring-sky-950"
+          className="min-w-0 flex-1"
         />
 
         <Button type="submit">Search</Button>
